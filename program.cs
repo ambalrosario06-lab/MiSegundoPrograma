@@ -7,7 +7,10 @@ int cantidadMeses = AnsiConsole.Ask<int>("Indica el tiempo del préstamo:");
 
 decimal interesMensual = (InteresAnual / 12) / 100;
 
-decimal cuota = valorPrestamo * (interesMensual / (1 - (decimal)Math.Pow(1 + (double)interesMensual, -cantidadMeses)));
+decimal cuota = Math.Round( 
+    valorPrestamo * (interesMensual / (1 - (decimal)Math.Pow(1 + (double)interesMensual, -cantidadMeses))),
+    2
+);
 
 decimal saldo = valorPrestamo;
 
@@ -28,9 +31,9 @@ for (int i = 1; i <= cantidadMeses; i++)
     decimal capital = cuota - interes;
     saldo -= capital;
 
-    if (saldo < 0)
+    if (i == cantidadMeses)
     {
-        saldo=0;
+        saldo = 0;
     }
 
     table.AddRow(
